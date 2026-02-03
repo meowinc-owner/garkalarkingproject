@@ -7,21 +7,26 @@ public class Main extends PApplet {
     public static Main sketch;
     Cannon cannon;
     ArrayList<Cannon> cannons = new ArrayList<>();
+    static int goldkey;
+    static int silverkey;
+    static int kingskey;
     public static ArrayList<Zombie> zombies= new ArrayList<>();
     public static ArrayList<Bullet> bullets= new ArrayList<>();
+    public static ArrayList<TheItemThatGetsDropped> yes= new ArrayList<>();
+
     public static void main(String[] args) {
 
 
         System.out.println("Starting Main Sketch");
         String[] appletArgs = new String[]{"Main"};
         sketch = new Main();
-        PApplet.runSketch(appletArgs, sketch);
+        PApplet.runSketch(appletArgs, Main.sketch);
     }
 
     @Override
     public void settings()
     {
-        size(1000, 600);
+        size(1000,  600);
     }
     @Override
     public void setup()
@@ -36,10 +41,7 @@ public class Main extends PApplet {
     }
 
     @Override
-    public void draw()
-    {
-        System.out.println("Mouse's X position: " + mouseX);
-        System.out.println("Mouse's Y position: " + mouseY);
+    public void draw() {
         image(Resources.backgroundImg, width/2, height/2);
         cannon.display();
         for(int i = 0; i < cannons.size(); i++){
@@ -79,7 +81,54 @@ public class Main extends PApplet {
                 }
             }
         }
+        System.out.println(yes.size());
 
+        for(int i = yes.size()-1; i>-1; i--){
+            yes.get(i).display();
+            if(yes.get(i).hitbox.contains(mouseX, mouseY)){
+                switch (yes.get(i).itemType) {
+                    case sunsword:
+                        yes.remove(i);
+                        break;
+                    case vanillasword:
+                        yes.remove(i);
+                        break;
+                    case rosewand:
+                        yes.remove(i);
+                        break;
+                    case knightsfav:
+                        yes.remove(i);
+                        break;
+                    case goldkey:
+                        goldkey++;
+                        yes.remove(i);
+                        break;
+                    case silverkey:
+                        silverkey++;
+                        yes.remove(i);
+                        break;
+                    case kingskey:
+                        kingskey++;
+                        yes.remove(i);
+                        break;
+                    case roundefyer:
+                        yes.remove(i);
+                        break;
+                    case spider:
+                        yes.remove(i);
+                        break;
+                    case bred:
+                        yes.remove(i);
+                        break;
+                    case meat:
+                        yes.remove(i);
+                        break;
+                    case papier:
+                        yes.remove(i);
+                        break;
+                }
+            }
+        }
     }
 
     public void mousePressed()

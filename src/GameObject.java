@@ -12,7 +12,7 @@ public class GameObject {
         this.x = xPos;
         this.y = yPos;
         this.img = img;
-        hitbox = new Rectangle((int)x, (int)y, Resources.zombieImg.width, Resources.zombieImg.height);
+        hitbox = new Rectangle((int)x, (int)y, img.width, img.height);
     }
     public void display() {
         Main.sketch.image(img, x, y);
